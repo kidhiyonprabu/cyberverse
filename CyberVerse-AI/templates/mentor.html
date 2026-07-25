@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>AI Mentor</h1>
+      <p>Get instant cybersecurity guidance for phishing, malware response, SOC analysis, and secure practices.</p>
+    </div>
+    <div class="hero-visual">
+      <h2>Learn faster with AI</h2>
+      <p>Use the mentor to turn every mission into a meaningful security lesson.</p>
+    </div>
+  </section>
+
+  {% if not openai_enabled %}
+    <div class="card">
+      <p><strong>Demo mode:</strong> the AI Mentor is using built-in guidance because no OpenAI API key is configured.</p>
+      <p>The Learn Hub and embedded videos work without any API key. Only the AI Mentor answers require an API key for richer responses.</p>
+      <p>Set <code>OPENAI_API_KEY</code> in your environment to enable the full mentor experience.</p>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Ask the Mentor</h3>
+    <form id="mentor-form" method="post" action="/mentor/query" class="form-group">
+      <input name="question" required placeholder="e.g. How do I spot a phishing email?">
+      <button type="submit">Ask</button>
+    </form>
+    <p>Examples: <strong>How do I investigate a suspicious attachment?</strong>, <strong>What is ransomware?</strong>, <strong>How can I protect credentials?</strong></p>
+  </div>
+
+  {% if answer %}
+    <section class="card">
+      <h3>Answer</h3>
+      <p>{{ answer }}</p>
+    </section>
+  {% endif %}
+{% endblock %}

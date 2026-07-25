@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>SOC Operations Center</h1>
+      <p>Monitor live alerts, investigate incidents, and keep your virtual environment secure.</p>
+      <div class="hero-action">
+        <a class="button" href="/dashboard">Back to Dashboard</a>
+        <a class="button" href="/cybertwin">Enter Cyber Twin</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <h2>Threat Level</h2>
+      <p>Stay alert and act quickly to reduce risk from active incidents.</p>
+    </div>
+  </section>
+
+  <section class="alert-grid">
+    {% for a in alerts %}
+      <div class="alert-card">
+        <div class="title">{{ a.type }} <span class="status-pill {% if a.severity == 'High' %}danger{% elif a.severity == 'Medium' %}warning{% else %}success{% endif %}">{{ a.severity }}</span></div>
+        <p>{{ a.summary }}</p>
+        <p><small>{{ a.time }}</small></p>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h3>Investigation Guidance</h3>
+    <p>Use the AI Mentor or the Cyber Twin office to analyze alerts and complete incident responses.</p>
+  </section>
+{% endblock %}

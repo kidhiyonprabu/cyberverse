@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Sign In</h1>
+      <p>Access your CyberVerse AI dashboard and continue training right away.</p>
+    </div>
+    <div class="hero-visual">
+      <h2>Secure access</h2>
+      <p>Enter your credentials safely and step back into your cybersecurity mission control.</p>
+    </div>
+  </section>
+  <section class="card">
+    <form method="post" class="form-group">
+      <label>Username</label>
+      <input name="username" required>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p><a href="/forgot-password">Forgot Password?</a></p>
+  </section>
+{% endblock %}

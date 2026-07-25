@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Available Missions</h1>
+      <p>Select a learning path and solve real-world cyber challenges with instant feedback.</p>
+      <div class="hero-action">
+        <a class="button" href="/dashboard">Back to Dashboard</a>
+        <a class="button" href="/mentor">Ask the AI Mentor</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <h2>Choose your next challenge</h2>
+      <p>Levels range from beginner awareness to advanced incident response.</p>
+    </div>
+  </section>
+  <section class="mission-grid">
+    {% for m in missions %}
+      <div class="mission-card">
+        <div class="title">{{ m.name }}</div>
+        <p>Difficulty: <strong>{{ m.difficulty }}</strong></p>
+        <a class="button" href="/mission/{{ m.slug }}">Start Mission</a>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

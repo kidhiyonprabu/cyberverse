@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="decor-line"></span>
+      <h1>CyberVerse AI — The Elite Cyber Training Platform</h1>
+      <p>Train like a SOC analyst with immersive threats, interactive mission paths, and a polished hacker-style interface.</p>
+      <div class="hero-action">
+        <a class="button" href="/register">Launch Training</a>
+        <a class="button" href="/about">Explore Features</a>
+      </div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <strong>{{ missions }}</strong>
+        <span>attack simulations</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ users }}</strong>
+        <span>active learners</span>
+      </div>
+      <div class="metric-card">
+        <strong>Full-stack</strong>
+        <span>backend + frontend workflow</span>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Mission-Driven Learning</h3>
+        <p>Complete phishing, malware, ransomware, and social engineering challenges with instant feedback.</p>
+      </div>
+      <div class="feature-card">
+        <h3>SOC Incident Playbook</h3>
+        <p>Investigate a virtual office and contain threats in a compelling Cyber Twin environment.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Learning Hub</h3>
+        <p>Follow lessons, study video tutorials, and use recommended books to build confidence quickly.</p>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Easy Learning Resources</h3>
+        <p>Newcomer-friendly videos and study guides help users understand concepts before they play.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Badges & Rewards</h3>
+        <p>Earn badges as you progress, then export certificates and show off your achievements.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Interactive Quizzes</h3>
+        <p>Test your knowledge on beginner, intermediate, and advanced topics with instant scoring.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

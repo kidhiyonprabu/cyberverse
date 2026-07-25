@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Contact the CyberVerse Team</h1>
+      <p>Have a question or want to demo this platform? Send us a note and we’ll respond as soon as possible.</p>
+    </div>
+  </section>
+  <div class="card">
+    <form method="post" class="form-group">
+      <label for="name">Your Name</label>
+      <input id="name" name="name" placeholder="Jane Doe" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="jane@example.com" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" placeholder="Tell us what you want to build or test." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+{% endblock %}

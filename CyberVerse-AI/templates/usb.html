@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>USB Attack</h2>
+  <p>An unknown USB drive is connected to your workstation.</p>
+  <form method="post">
+    <button name="choice" value="open">Open</button>
+    <button name="choice" value="scan">Scan</button>
+    <button name="choice" value="reject">Reject</button>
+  </form>
+{% endblock %}

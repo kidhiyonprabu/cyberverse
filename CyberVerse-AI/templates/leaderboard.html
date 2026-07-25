@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Leaderboard</h1>
+      <p>See the top performers and compare your progress with other learners.</p>
+    </div>
+    <div class="hero-visual">
+      <h2>Top cyber defenders</h2>
+      <p>Compete for XP and climb the ranks by completing more missions.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>User</th><th>XP</th><th>Completed</th></tr>
+      </thead>
+      <tbody>
+        {% for u in leaderboard %}
+          <tr><td>{{ u.rank }}</td><td>{{ u.username }}</td><td>{{ u.xp }}</td><td>{{ u.completed }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

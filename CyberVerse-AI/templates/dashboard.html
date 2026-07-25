@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Welcome back, {{ user.username }}</h1>
+      <p>Continue building your cyber skills with interactive missions, SOC operations, and AI guidance.</p>
+      <div class="hero-action">
+        <a class="button" href="/missions">Continue Missions</a>
+        <a class="button" href="/cybertwin">Open Cyber Twin</a>
+      </div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <strong>{{ user.xp }}</strong>
+        <span>Total XP</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ completed }}</strong>
+        <span>Missions Completed</span>
+      </div>
+      <div class="metric-card">
+        <strong>Level {{ user.level }}</strong>
+        <span>Current Level</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Progress Summary</h2>
+    <p>Your training progress grows every time you complete a mission or defend an incident. Keep going to unlock tougher challenges.</p>
+    <div class="status-pill success">Accuracy: {{ accuracy }}%</div>
+    <div class="progress-bar"><div class="progress-fill" style="width: {{ (user.xp % 500) / 5 }}%;"></div></div>
+  </section>
+
+  <section class="card">
+    <h3>Active Badges</h3>
+    {% if badges %}
+      <div class="badge-grid">
+        {% for b in badges %}
+          <div class="feature-card">
+            <h3>{{ b.name }}</h3>
+            <p>{{ b.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No badges earned yet. Complete a mission to earn your first recognition.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Recent Mission Activity</h3>
+    {% if scores %}
+      <table>
+        <thead>
+          <tr><th>Mission</th><th>XP</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for s in scores %}
+            <tr>
+              <td>{{ s.mission }}</td>
+              <td>{{ s.score }}</td>
+              <td>{{ s.created_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>You haven't completed any missions yet. <a href="/missions">Start one now</a>.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Quick Actions</h3>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>Generate Certificate</h3><p>Export your progress report and achievement certificate.</p><a class="button" href="/generate_certificate">Download Certificate</a></div>
+      <div class="feature-card"><h3>Learning Hub</h3><p>Access lessons, videos, and books to make missions easier and more effective.</p><a class="button" href="/learn">Open Learn Hub</a></div>
+      <div class="feature-card"><h3>View Reports</h3><p>See mission summaries and incident investigations in your report center.</p><a class="button" href="/report">View Reports</a></div>
+    </div>
+  </section>
+{% endblock %}

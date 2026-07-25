@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Profile Settings</h1>
+      <p>Update your contact details and review your account progress.</p>
+    </div>
+    <div class="hero-visual">
+      <h2>Account overview</h2>
+      <p>Change your email address and keep your profile in sync with your training goals.</p>
+    </div>
+  </section>
+  <section class="card">
+    <form method="post" class="form-group">
+      <label>Username</label>
+      <input name="username" value="{{ user.username }}" disabled>
+      <label>Email</label>
+      <input name="email" value="{{ user.email }}">
+      <button type="submit">Update Profile</button>
+    </form>
+  </section>
+{% endblock %}

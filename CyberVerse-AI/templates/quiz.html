@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="decor-line"></span>
+      <h1>Cybersecurity Quiz</h1>
+      <p>Choose a knowledge level and test yourself with real training questions. Each correct answer earns XP.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Quiz - {{ level }}</h2>
+    <form method="post" class="form-group">
+      {% for q in questions %}
+        {% set qid = loop.index0 %}
+        <div class="feature-card">
+          <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+          {% for option in q.options %}
+            <label><input type="radio" name="answer_{{ qid }}" value="{{ option }}" required> {{ option }}</label><br>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <button class="button" type="submit">Submit Quiz</button>
+    </form>
+    <p>Choose level: <a href="/quiz?level=Beginner">Beginner</a> | <a href="/quiz?level=Intermediate">Intermediate</a> | <a href="/quiz?level=Advanced">Advanced</a></p>
+    {% if result %}
+      <div class="card">
+        <h3>Results</h3>
+        <p>Score: {{ result.score }}/{{ result.total }} ({{ result.percent }}%)</p>
+        <p>Well done — keep practicing and try the Learn Hub for extra guidance.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

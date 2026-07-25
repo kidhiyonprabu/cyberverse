@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Phishing Email</h2>
+  <p><strong>Subject:</strong> Your Office365 password expires today</p>
+  <p><strong>From:</strong> IT Support &lt;it-support@company.com&gt;</p>
+  <p>We noticed suspicious activity. Click <a href="#">here</a> to renew.</p>
+  <form method="post">
+    <button name="choice" value="open">Open Link</button>
+    <button name="choice" value="delete">Delete</button>
+    <button name="choice" value="report">Report Phishing</button>
+  </form>
+{% endblock %}

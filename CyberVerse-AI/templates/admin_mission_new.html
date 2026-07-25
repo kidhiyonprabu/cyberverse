@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Create Mission</h2>
+  <form method="post">
+    <label>Name</label><br>
+    <input name="name" required><br>
+    <label>Slug</label><br>
+    <input name="slug" required><br>
+    <label>Difficulty</label><br>
+    <select name="difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><br>
+    <button type="submit">Create</button>
+  </form>
+{% endblock %}

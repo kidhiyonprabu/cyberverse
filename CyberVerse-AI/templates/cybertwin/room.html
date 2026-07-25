@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="decor-line"></span>
+      <h1>{{ room.name }}</h1>
+      <p>{{ room.description }}</p>
+      <p>Status: {% if room.compromised %}<strong style="color:#ff6b6b">Compromised</strong>{% else %}<strong style="color:#7bd88b">Secure</strong>{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Response Options</h2>
+    <p>Investigate or isolate if the room is compromised. If it is already secure, use the Learn Hub or another active room.</p>
+    {% if room.compromised %}
+      <form method="post" class="form-group">
+        <button class="button" name="action" value="investigate">Investigate</button>
+        <button class="button" name="action" value="isolate">Isolate</button>
+        <button class="button" name="action" value="ignore">Ignore</button>
+      </form>
+    {% else %}
+      <div class="feature-card">
+        <p>This room is secure. Return to the Office Map to find another room with an active incident.</p>
+      </div>
+    {% endif %}
+    <p><a class="button" href="/cybertwin">Back to Office Map</a></p>
+  </section>
+{% endblock %}

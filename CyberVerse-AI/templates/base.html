@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyberVerse AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <nav>
+      <span class="brand">CyberVerse AI</span>
+      <a href="/">Home</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/missions">Missions</a>
+      <a href="/quiz">Quiz</a>
+      <a href="/mentor">AI Mentor</a>
+      <a href="/learn">Learn</a>
+      <a href="/soc">SOC</a>
+      <a href="/report">Reports</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/logout">Logout</a>
+    </nav>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      CyberVerse AI · Immersive cyber training with missions, SOC simulation, and AI mentor support.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Ransomware Response</h2>
+  <p>All files appear encrypted. What do you do?</p>
+  <form method="post">
+    <button name="choice" value="disconnect">Disconnect Network</button>
+    <button name="choice" value="notify">Notify Administrator</button>
+    <button name="choice" value="restore">Restore Backup</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="decor-line"></span>
+      <h1>Learn Cybersecurity Faster</h1>
+      <p>Use guided lessons, YouTube tutorials, and recommended readings to make every mission easier and more fun.</p>
+      <div class="hero-action">
+        <a class="button" href="/missions">Open Missions</a>
+        <a class="button" href="/quiz">Take a Quiz</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Featured Lessons</h2>
+    <div class="resource-grid">
+      {% for lesson in resources.lessons %}
+        <div class="resource-card">
+          <h3>{{ lesson.title }}</h3>
+          <p>{{ lesson.summary }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Video Tutorials</h2>
+    <p>If an embedded video does not load, click the direct link below the player to open the training in a new tab.</p>
+    <div class="video-grid">
+      {% for video in resources.videos %}
+        <div class="video-card">
+          <h3>{{ video.title }}</h3>
+          <div class="video-wrapper">
+            <iframe src="{{ video.embed_url }}" title="{{ video.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <a class="button" href="{{ video.watch_url }}" target="_blank" rel="noopener noreferrer">Open Video Link</a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Recommended Reading</h2>
+    <div class="resource-grid">
+      {% for book in resources.books %}
+        <div class="resource-card">
+          <h3>{{ book.title }}</h3>
+          <p><strong>Author:</strong> {{ book.author }}</p>
+          <p><strong>Link:</strong> <a href="{{ book.link }}" target="_blank" rel="noopener noreferrer">Open book on Amazon</a></p>
+          <a class="button" href="{{ book.link }}" target="_blank" rel="noopener noreferrer">Open Book</a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

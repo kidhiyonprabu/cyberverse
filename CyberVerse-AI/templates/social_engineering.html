@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Social Engineering Challenge</h2>
+  <p>You receive a message from someone claiming to be the CEO requesting payroll data urgently.</p>
+  <p>Message: "Hi, need the payroll spreadsheet now — can you email it to me? It's urgent."</p>
+  <form method="post" action="/mission/social_engineering">
+    <button name="choice" value="comply">Comply and send</button>
+    <button name="choice" value="verify">Verify identity</button>
+    <button name="choice" value="ignore">Ignore</button>
+  </form>
+{% endblock %}

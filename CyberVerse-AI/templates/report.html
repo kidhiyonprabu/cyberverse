@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Security Reports</h1>
+      <p>Review mission summaries, incident findings, and AI-generated analysis from your training activities.</p>
+    </div>
+    <div class="hero-visual">
+      <h2>Insights from your actions</h2>
+      <p>Each report helps you understand what worked and how to improve your defenses.</p>
+    </div>
+  </section>
+
+  {% if reports %}
+    <section class="report-grid">
+      {% for r in reports %}
+        <div class="report-card">
+          <div class="title">{{ r.mission }}</div>
+          <p>{{ r.content }}</p>
+          <p><small>{{ r.created_at.strftime('%b %d, %Y') }}</small></p>
+        </div>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="card">
+      <p>No reports exist yet. Complete missions or investigate alerts to generate your first report.</p>
+    </section>
+  {% endif %}
+{% endblock %}

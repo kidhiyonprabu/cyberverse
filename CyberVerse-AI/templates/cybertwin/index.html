@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <span class="decor-line"></span>
+      <h1>Cyber Twin Office</h1>
+      <p>Explore this interactive SOC environment. Each room shows real status and gives you mission choices.</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Office Map</h2>
+    <p>Click a room to investigate. If a room is secure, choose another one with an active incident.</p>
+    <ul>
+      {% for room in rooms %}
+        <li>
+          <a href="/cybertwin/room/{{ room.id }}">{{ room.name }}</a> -
+          {% if room.compromised %}
+            <strong class="status-pill danger">Compromised</strong>
+          {% else %}
+            <strong class="status-pill success">Secure</strong>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

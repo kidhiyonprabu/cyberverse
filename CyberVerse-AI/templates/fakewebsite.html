@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Fake Website Detection</h2>
+  <p>Which of these is suspicious?</p>
+  <ul>
+    <li>www.amazon.com</li>
+    <li>www.amazon-support-login.com</li>
+    <li>secure-login.amazon.com</li>
+  </ul>
+  <form method="post">
+    <button name="choice" value="safe">Mark as Safe</button>
+    <button name="choice" value="suspicious">Mark as Suspicious</button>
+  </form>
+{% endblock %}

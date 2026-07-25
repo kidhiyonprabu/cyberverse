@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Certificate Generator</h1>
+      <p>Capture your progress with an official CyberVerse AI completion certificate.</p>
+      <div class="hero-action">
+        <a class="button" href="/generate_certificate">Download Certificate</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <h2>Proof of achievement</h2>
+      <p>Your certificate includes your username, current level, and training milestone.</p>
+    </div>
+  </section>
+  <section class="card">
+    <p><strong>Username:</strong> {{ user.username }}<br>
+    <strong>Level:</strong> {{ user.level }}<br>
+    <strong>Total XP:</strong> {{ user.xp }}</p>
+    <p>Use the download button to export a PDF certificate for your portfolio.</p>
+  </section>
+{% endblock %}
